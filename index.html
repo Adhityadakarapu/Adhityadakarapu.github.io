@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dakarapu Adhitya — DevOps Engineer</title>
+<meta name="description" content="Portfolio of Dakarapu Adhitya, DevOps Engineer specializing in CI/CD, cloud infrastructure, and automation.">
+
+<style>
+  :root {
+    --bg: #0D1117;
+    --panel: #161B22;
+    --panel-raised: #1C2230;
+    --border: #30363D;
+    --border-hover: #3FB950;
+    --green: #3FB950;
+    --green-dim: #2EA043;
+    --blue: #58A6FF;
+    --text: #E6EDF3;
+    --text-muted: #8B949E;
+    --text-faint: #5B636D;
+    --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --radius: 6px;
+    --container: 1040px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    font-size: 16px;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(63,185,80,0.06), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(88,166,255,0.05), transparent 40%);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Pipeline bar (signature element) ---------- */
+  .pipeline-bar {
+    width: 100%;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    overflow-x: auto;
+  }
+  .pipeline-track {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    white-space: nowrap;
+  }
+  .pipeline-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    opacity: 0.35;
+    animation: stepLight 6s ease-in-out infinite;
+  }
+  .pipeline-step .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--text-faint);
+    flex-shrink: 0;
+  }
+  .pipeline-step:nth-child(1) { animation-delay: 0s; }
+  .pipeline-step:nth-child(3) { animation-delay: 1.2s; }
+  .pipeline-step:nth-child(5) { animation-delay: 2.4s; }
+  .pipeline-step:nth-child(7) { animation-delay: 3.6s; }
+  .pipeline-connector {
+    width: 28px; height: 1px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+  @keyframes stepLight {
+    0%   { opacity: 0.35; color: var(--text-faint); }
+    8%   { opacity: 1; color: var(--green); }
+    18%  { opacity: 1; color: var(--green); }
+    28%  { opacity: 0.55; color: var(--text-muted); }
+    100% { opacity: 0.55; color: var(--text-muted); }
+  }
+  .pipeline-step:nth-child(1) .dot,
+  .pipeline-step:nth-child(3) .dot,
+  .pipeline-step:nth-child(5) .dot,
+  .pipeline-step:nth-child(7) .dot {
+    animation: dotLight 6s ease-in-out infinite;
+  }
+  .pipeline-step:nth-child(3) .dot { animation-delay: 1.2s; }
+  .pipeline-step:nth-child(5) .dot { animation-delay: 2.4s; }
+  .pipeline-step:nth-child(7) .dot { animation-delay: 3.6s; }
+  @keyframes dotLight {
+    0% { background: var(--text-faint); box-shadow: none; }
+    8% { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    18% { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    28% { background: var(--green-dim); box-shadow: none; }
+    100% { background: var(--green-dim); box-shadow: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pipeline-step, .pipeline-step .dot { animation: none !important; opacity: 1; }
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--green); }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 48px;
+    align-items: start;
+  }
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .status-row .pulse {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(63,185,80,0.6);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(63,185,80,0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(63,185,80,0); }
+    100% { box-shadow: 0 0 0 0 rgba(63,185,80,0); }
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .role-line {
+    font-family: var(--mono);
+    font-size: 17px;
+    color: var(--blue);
+    margin-bottom: 20px;
+  }
+  .hero-desc {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 540px;
+    margin-bottom: 28px;
+  }
+  .meta-table {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    margin-bottom: 28px;
+  }
+  .meta-table .k { color: var(--text-faint); }
+  .meta-table .v { color: var(--text); }
+  .meta-table .v a:hover { color: var(--green); }
+
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: #0D1117;
+    border-color: var(--green);
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: var(--green-dim); }
+  .btn-secondary {
+    color: var(--text);
+    background: var(--panel);
+  }
+  .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+
+  .avatar-frame {
+    width: 200px;
+    height: 200px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    position: relative;
+  }
+  .avatar-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .avatar-tag {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(13,17,23,0.85);
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--green);
+    text-align: center;
+    padding: 4px 0;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Sections generic ---------- */
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .skill-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .skill-panel-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+    margin-bottom: 12px;
+  }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--panel-raised);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  /* ---------- Projects ---------- */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .project-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s ease;
+  }
+  .project-card:hover { border-color: var(--border-hover); }
+  .project-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+  .project-title { font-size: 16px; font-weight: 600; }
+  .status-pill {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    background: rgba(63,185,80,0.12);
+    color: var(--green);
+    border: 1px solid rgba(63,185,80,0.3);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .project-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .project-tags .tag { font-size: 11px; padding: 3px 8px; }
+  .project-links {
+    display: flex;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .project-links a { color: var(--blue); }
+  .project-links a:hover { color: var(--green); }
+  .project-links .disabled { color: var(--text-faint); cursor: default; }
+
+  /* ---------- Add-more placeholder card ---------- */
+  .add-more-card {
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-faint);
+    font-family: var(--mono);
+    font-size: 13px;
+    min-height: 120px;
+    text-align: center;
+  }
+
+  /* ---------- Certifications ---------- */
+  .cert-list { display: flex; flex-direction: column; gap: 10px; }
+  .cert-row {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .cert-badge {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(63,185,80,0.12);
+    border: 1px solid rgba(63,185,80,0.3);
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .cert-name { font-size: 14px; font-weight: 500; flex: 1; }
+  .cert-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    white-space: nowrap;
+  }
+
+  /* ---------- Experience timeline ---------- */
+  .timeline { display: flex; flex-direction: column; }
+  .commit-row {
+    display: grid;
+    grid-template-columns: 110px 24px 1fr;
+    gap: 0;
+  }
+  .commit-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    padding-top: 4px;
+  }
+  .commit-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .commit-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--border);
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .commit-stem {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    margin-top: 4px;
+  }
+  .commit-row:last-child .commit-stem { display: none; }
+  .commit-body { padding-bottom: 28px; }
+  .commit-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .commit-sub { font-family: var(--mono); font-size: 12px; color: var(--blue); margin-bottom: 8px; }
+  .commit-desc { color: var(--text-muted); font-size: 14px; }
+  .commit-desc ul { margin-top: 6px; padding-left: 18px; }
+  .commit-desc li { margin-bottom: 4px; }
+
+  /* ---------- Education ---------- */
+  .edu-grid { display: flex; flex-direction: column; gap: 14px; }
+  .edu-row {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .edu-school { font-weight: 600; font-size: 14px; }
+  .edu-degree { color: var(--text-muted); font-size: 13px; }
+  .edu-score {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green);
+  }
+
+  /* ---------- Contact / footer ---------- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .contact-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    transition: border-color 0.15s ease;
+  }
+  .contact-card:hover { border-color: var(--green); }
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+  }
+  .contact-value { font-size: 14px; color: var(--text); word-break: break-word; }
+
+  footer {
+    padding: 28px 0 48px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+  footer .deployed { color: var(--green); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 720px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .avatar-frame { width: 140px; height: 140px; }
+    .nav-links { gap: 16px; font-size: 12px; }
+    .commit-row { grid-template-columns: 80px 20px 1fr; }
+    .commit-date { font-size: 11px; }
+  }
+
+  /* ---------- Focus states for accessibility ---------- */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Signature pipeline element -->
+  <div class="pipeline-bar">
+    <div class="pipeline-track">
+      <div class="pipeline-step"><span class="dot"></span>BUILD</div>
+      <div class="pipeline-connector"></div>
+      <div class="pipeline-step"><span class="dot"></span>TEST</div>
+      <div class="pipeline-connector"></div>
+      <div class="pipeline-step"><span class="dot"></span>DEPLOY</div>
+      <div class="pipeline-connector"></div>
+      <div class="pipeline-step"><span class="dot"></span>LIVE</div>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">adhitya<span>.dev</span></div>
+      <div class="nav-links">
+        <a href="#skills">skills</a>
+        <a href="#projects">projects</a>
+        <a href="#certifications">certs</a>
+        <a href="#experience">experience</a>
+        <a href="#contact">contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status-row"><span class="pulse"></span>AVAILABLE FOR HIRE</div>
+        <h1>Dakarapu Adhitya</h1>
+        <div class="role-line">DevOps Engineer</div>
+        <p class="hero-desc">
+          Computer Science graduate building automated, scalable infrastructure with Azure, Docker, Kubernetes, Jenkins and Terraform. Currently shipping CI/CD pipelines and IaC at Cognizant after a DevOps internship that turned into a full-time offer.
+        </p>
+        <div class="meta-table">
+          <span class="k">location</span><span class="v">Andhra Pradesh, India</span>
+          <span class="k">email</span><span class="v"><a href="mailto:adhityad0166.sse@gmail.com">adhityad0166.sse@gmail.com</a></span>
+          <span class="k">phone</span><span class="v">+91 85208 47708</span>
+          <span class="k">status</span><span class="v">B.Tech CSE, 2022 – 2026 · CGPA 9.0/10</span>
+        </div>
+        <div class="btn-row">
+          <a href="assets/Dakarapu_Adhitya_Resume.pdf" class="btn btn-primary" id="resume-link" download>↓ Download Resume</a>
+          <a href="https://github.com/Adhityadakarapu" class="btn btn-secondary" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="#contact" class="btn btn-secondary">Contact</a>
+        </div>
+      </div>
+      <div class="avatar-frame">
+        <img src="assets/profile.jpeg" alt="Dakarapu Adhitya">
+        <div class="avatar-tag">● VERIFIED</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">01</span>
+        <h2>Skills Inventory</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-panel">
+          <div class="skill-panel-title">Cloud</div>
+          <div class="tag-list">
+            <span class="tag">Microsoft Azure</span>
+            <span class="tag">Azure Fundamentals</span>
+          </div>
+        </div>
+        <div class="skill-panel">
+          <div class="skill-panel-title">DevOps Tools</div>
+          <div class="tag-list">
+            <span class="tag">Jenkins</span>
+            <span class="tag">Azure DevOps</span>
+            <span class="tag">Maven</span>
+            <span class="tag">GitHub Actions</span>
+          </div>
+        </div>
+        <div class="skill-panel">
+          <div class="skill-panel-title">Containers & Orchestration</div>
+          <div class="tag-list">
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+          </div>
+        </div>
+        <div class="skill-panel">
+          <div class="skill-panel-title">Infrastructure Automation</div>
+          <div class="tag-list">
+            <span class="tag">Terraform</span>
+            <span class="tag">Ansible</span>
+          </div>
+        </div>
+        <div class="skill-panel">
+          <div class="skill-panel-title">Version Control</div>
+          <div class="tag-list">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+          </div>
+        </div>
+        <div class="skill-panel">
+          <div class="skill-panel-title">Operating Systems</div>
+          <div class="tag-list">
+            <span class="tag">Linux</span>
+          </div>
+        </div>
+        <div class="skill-panel">
+          <div class="skill-panel-title">Databases</div>
+          <div class="tag-list">
+            <span class="tag">SQL</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-panel">
+          <div class="skill-panel-title">Monitoring & Logging</div>
+          <div class="tag-list">
+            <span class="tag">Splunk</span>
+          </div>
+        </div>
+        <div class="skill-panel">
+          <div class="skill-panel-title">Project Management</div>
+          <div class="tag-list">
+            <span class="tag">Jira</span>
+            <span class="tag">Agile</span>
+            <span class="tag">SDLC</span>
+          </div>
+        </div>
+        <div class="skill-panel">
+          <div class="skill-panel-title">Programming & Scripting</div>
+          <div class="tag-list">
+            <span class="tag">Java</span>
+            <span class="tag">Shell Scripting</span>
+          </div>
+        </div>
+        <div class="skill-panel">
+          <div class="skill-panel-title">Networking</div>
+          <div class="tag-list">
+            <span class="tag">TCP/IP</span>
+            <span class="tag">DNS</span>
+            <span class="tag">HTTP/HTTPS</span>
+            <span class="tag">Load Balancing</span>
+            <span class="tag">Subnetting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">02</span>
+        <h2>Projects</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="project-grid">
+
+        <div class="project-card">
+          <div class="project-card-head">
+            <span class="project-title">Synchronized Music Streaming Platform</span>
+            <span class="status-pill">● deployed</span>
+          </div>
+          <p class="project-desc">Real-time music streaming platform enabling synchronized listening experiences for multiple users. Containerized and deployed using Docker and cloud infrastructure.</p>
+          <div class="project-tags">
+            <span class="tag">Docker</span>
+            <span class="tag">Cloud</span>
+            <span class="tag">Git</span>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+            <a href="#" target="_blank" rel="noopener">Repo ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-head">
+            <span class="project-title">CI/CD Pipeline Automation for Web Applications</span>
+            <span class="status-pill">● deployed</span>
+          </div>
+          <p class="project-desc">Automated CI/CD pipeline using Jenkins, Git, Maven, and Docker to streamline build and deployment, reducing manual intervention across the workflow.</p>
+          <div class="project-tags">
+            <span class="tag">Jenkins</span>
+            <span class="tag">Maven</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Git</span>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+            <a href="#" target="_blank" rel="noopener">Repo ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-head">
+            <span class="project-title">Azure Infrastructure Provisioning & Config Automation</span>
+            <span class="status-pill">● deployed</span>
+          </div>
+          <p class="project-desc">Provisioned and managed Azure cloud resources using Terraform and IaC concepts, with Ansible handling configuration management for Linux servers.</p>
+          <div class="project-tags">
+            <span class="tag">Terraform</span>
+            <span class="tag">Ansible</span>
+            <span class="tag">Azure</span>
+            <span class="tag">IaC</span>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+            <a href="#" target="_blank" rel="noopener">Repo ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-head">
+            <span class="project-title">Social Media Mental Health Prediction (Research)</span>
+            <span class="status-pill">● published</span>
+          </div>
+          <p class="project-desc">Research comparing Support Vector Regression against other machine learning algorithms to predict mental health disorders from social media usage patterns.</p>
+          <div class="project-tags">
+            <span class="tag">Machine Learning</span>
+            <span class="tag">SVR</span>
+            <span class="tag">Research</span>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+            <a href="#" target="_blank" rel="noopener">Repo ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-head">
+            <span class="project-title">IoT-Based Smart Irrigation System</span>
+            <span class="status-pill">● deployed</span>
+          </div>
+          <p class="project-desc">Automated plant and crop watering by monitoring soil moisture with IoT sensors, optimizing water usage while reducing manual effort.</p>
+          <div class="project-tags">
+            <span class="tag">IoT</span>
+            <span class="tag">Sensors</span>
+            <span class="tag">Automation</span>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+            <a href="#" target="_blank" rel="noopener">Repo ↗</a>
+          </div>
+        </div>
+
+        <div class="add-more-card">
+          + Add your next project here<br>(copy a .project-card block in index.html)
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">03</span>
+        <h2>Certifications</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="cert-list">
+        <div class="cert-row">
+          <div class="cert-badge">✓</div>
+          <div class="cert-name">Microsoft Azure Fundamentals (AZ-900)</div>
+          <div class="cert-meta">Microsoft</div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-badge">✓</div>
+          <div class="cert-name">Microsoft Azure Administrator Associate (AZ-104)</div>
+          <div class="cert-meta">Microsoft</div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-badge">✓</div>
+          <div class="cert-name">Internet of Things & Software Testing</div>
+          <div class="cert-meta">NPTEL · Apr 2025</div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-badge">✓</div>
+          <div class="cert-name">Oracle MySQL & Java Certified Professional</div>
+          <div class="cert-meta">Oracle · Jul 2025</div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-badge">✓</div>
+          <div class="cert-name">Introduction to Java</div>
+          <div class="cert-meta">Accenture · Aug 2024</div>
+        </div>
+        <div class="cert-row" style="border-style: dashed; color: var(--text-faint);">
+          <div class="cert-badge" style="background:transparent; border-color: var(--border); color: var(--text-faint);">+</div>
+          <div class="cert-name" style="color: var(--text-faint);">Add your next certification here</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">04</span>
+        <h2>Experience Log</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="timeline">
+        <div class="commit-row">
+          <div class="commit-date">2025 – Present</div>
+          <div class="commit-line"><div class="commit-dot"></div><div class="commit-stem"></div></div>
+          <div class="commit-body">
+            <div class="commit-title">DevOps Engineer — Full-Time Offer</div>
+            <div class="commit-sub">Cognizant</div>
+            <div class="commit-desc">
+              Converted a 4-month DevOps internship into a full-time offer.
+              <ul>
+                <li>Hands-on with CI/CD, containerization, and Infrastructure as Code</li>
+                <li>Provisioned and managed Azure VMs, Storage Accounts, Virtual Networks, and Resource Groups</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="commit-row">
+          <div class="commit-date">2025 – 2026</div>
+          <div class="commit-line"><div class="commit-dot"></div><div class="commit-stem"></div></div>
+          <div class="commit-body">
+            <div class="commit-title">Team Head — Technical Events</div>
+            <div class="commit-sub">Inter-College Event "SIMAM"</div>
+            <div class="commit-desc">Led technical event operations for two consecutive years.</div>
+          </div>
+        </div>
+        <div class="commit-row">
+          <div class="commit-date">2022 – 2026</div>
+          <div class="commit-line"><div class="commit-dot"></div></div>
+          <div class="commit-body">
+            <div class="commit-title">B.Tech, Computer Science & Engineering</div>
+            <div class="commit-sub">Saveetha School of Engineering, Chennai</div>
+            <div class="commit-desc">CGPA: 9.0 / 10</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" style="border-bottom: 1px solid var(--border);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">05</span>
+        <h2>Education</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-row">
+          <div>
+            <div class="edu-school">Saveetha School of Engineering, Chennai</div>
+            <div class="edu-degree">B.E. — Computer Science and Engineering · 2022 – 2026</div>
+          </div>
+          <div class="edu-score">CGPA 9.0/10</div>
+        </div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-school">Aditya Junior College, Kakinada</div>
+            <div class="edu-degree">Higher Secondary (Class XII), APBIE · 2020 – 2022</div>
+          </div>
+          <div class="edu-score">95%</div>
+        </div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-school">Madhuri Vidyalaya, Kakinada</div>
+            <div class="edu-degree">Secondary School (Class X) · 2019 – 2020</div>
+          </div>
+          <div class="edu-score">98%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">06</span>
+        <h2>Contact</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:adhityad0166.sse@gmail.com">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">adhityad0166.sse@gmail.com</div>
+        </a>
+        <a class="contact-card" href="tel:+918520847708">
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 85208 47708</div>
+        </a>
+        <a class="contact-card" href="https://github.com/Adhityadakarapu" target="_blank" rel="noopener">
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">@Adhityadakarapu</div>
+        </a>
+        <a class="contact-card" href="#" target="_blank" rel="noopener">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">Add your profile URL</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span class="deployed">● Deployed</span> — built with HTML & CSS, hosted on GitHub Pages
+    </div>
+  </footer>
+
+</body>
+</html>
