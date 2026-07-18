@@ -1,50 +1,90 @@
-# Dakarapu Adhitya — DevOps Portfolio
+# Dakarapu Adhitya — Portfolio
 
-A single-page portfolio site built with plain HTML and CSS (no JavaScript, no frameworks, no build step). Designed to look like a CI/CD dashboard — pipeline status bar, tagged skill inventory, project cards with status pills, and a commit-log style experience timeline.
+DevOps Engineer & CSE Graduate · Cloud Infrastructure · CI/CD · Automation
 
-## Files
+**Live site:** [Adhityadakarapu.github.io](https://Adhityadakarapu.github.io)
+**LinkedIn:** [dakarapu-aditya](https://www.linkedin.com/in/dakarapu-aditya-ab16a129b)
+**GitHub:** [@Adhityadakarapu](https://github.com/Adhityadakarapu)
+
+---
+
+## About
+
+This repository hosts my personal portfolio website, built to showcase my work as a DevOps Engineer — CI/CD pipelines, cloud infrastructure, containerization, and automation — along with a solid grounding in core Computer Science fundamentals (Data Structures, Algorithms, OOP, DBMS, Operating Systems).
+
+I'm currently a DevOps Engineer at Cognizant (converted from a 4-month internship into a full-time offer), and a final-year B.Tech CSE student at Saveetha School of Engineering, Chennai (CGPA: 8.26/10).
+
+## Featured Project — SyncBeat
+
+A real-time, multi-user synchronized music streaming platform, deployed and demonstrated across **four different environments** to showcase end-to-end DevOps practice:
+
+| Deployment Type | Description |
+|---|---|
+| 🌐 Web App | Azure Web App via Azure DevOps CI/CD, using Azure Container Registry |
+| 🔁 CI/CD | Automated pipeline (Jenkins / Azure DevOps) — build, test, deploy |
+| 🖥️ VM | Deployed on a Linux virtual machine |
+| ☸️ Kubernetes | Orchestrated, containerized deployment |
+
+**Live:** [syncbeatas.dev](https://syncbeatas.dev)
+
+## Tech Stack
+
+**Cloud & DevOps:** Microsoft Azure, Azure DevOps, Jenkins, Maven, GitHub Actions
+**Containers & Orchestration:** Docker, Kubernetes
+**Infrastructure as Code:** Terraform, Ansible
+**Languages & Scripting:** Java, Shell Scripting, SQL
+**Core CS:** Data Structures, Algorithms, OOP, DBMS, Operating Systems
+**Monitoring:** Splunk
+**Site:** HTML5, CSS3 (custom design system, no framework), Google Fonts (Space Grotesk / IBM Plex)
+
+## Repository Structure
 
 ```
-portfolio/
-├── index.html              ← the entire site (HTML + embedded CSS)
-└── assets/
-    ├── profile.jpeg                    ← your photo
-    └── Dakarapu_Adhitya_Resume.pdf     ← downloadable resume
+Adhityadakarapu.github.io/
+├── index.html          # Main portfolio page
+├── assets/
+│   ├── profile.png      # Profile photo
+│   └── Dakarapu_Adhitya_Resume.pdf
+└── README.md
 ```
 
-## How to publish this on GitHub Pages
+## Running Locally
 
-1. Create a new GitHub repository.
-   - If you want it at `https://<your-username>.github.io`, name the repo exactly `<your-username>.github.io` (e.g. `Adhityadakarapu.github.io`).
-   - If you want it at a sub-path instead (e.g. `https://<your-username>.github.io/portfolio`), name the repo whatever you like (e.g. `portfolio`) — it'll just live at that path instead.
+No build step required — it's a static site.
 
-2. Upload these files to the repo, keeping the same folder structure (`index.html` at the root, `assets/` folder alongside it).
-
-3. In the repo, go to **Settings → Pages**.
-
-4. Under "Build and deployment," set **Source** to "Deploy from a branch," choose the `main` branch and `/ (root)` folder, then save.
-
-5. Wait 1–2 minutes. GitHub will show you the live URL at the top of that Pages settings screen.
-
-## How to add a new project later
-
-Open `index.html`, find the `<div class="project-grid">` section, and copy one of the `<div class="project-card">...</div>` blocks just above the `add-more-card` div. Edit the title, description, tags, and the two `href="#"` links (swap in your live demo URL and GitHub repo URL).
-
-## How to add a new certification later
-
-Find `<div class="cert-list">`, copy one `<div class="cert-row">...</div>` block, and edit the name and source/date.
-
-## How to update project links
-
-Each project card currently has placeholder links:
-
-```html
-<a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
-<a href="#" target="_blank" rel="noopener">Repo ↗</a>
+```bash
+git clone https://github.com/Adhityadakarapu/Adhityadakarapu.github.io.git
+cd Adhityadakarapu.github.io
+# open index.html directly in a browser, or serve it locally:
+python3 -m http.server 8000
 ```
 
-Replace the `#` with your actual demo URL and GitHub repo URL for that project.
+Then visit `http://localhost:8000`.
 
-## How to update your LinkedIn
+## Deployment
 
-In the Contact section, find the LinkedIn card and replace the `href="#"` with your actual LinkedIn profile URL.
+This site is deployed via **GitHub Pages**, served directly from the repository root on the `main` branch.
+
+To update the live site:
+1. Edit `index.html` (and/or files in `assets/`)
+2. Commit and push to `main`
+3. GitHub Pages rebuilds automatically — changes go live within a minute or two
+
+## Certifications
+
+- Microsoft Azure Administrator Associate (AZ-104)
+- Microsoft Azure Fundamentals (AZ-900)
+- Oracle MySQL & Java Certified Professional
+- Internet of Things & Software Testing — NPTEL
+- Introduction to Java — Accenture
+
+## Contact
+
+- **Email:** adhityad0166.sse@gmail.com
+- **Phone:** +91 85208 47708
+- **LinkedIn:** [dakarapu-aditya](https://www.linkedin.com/in/dakarapu-aditya-ab16a129b)
+- **GitHub:** [@Adhityadakarapu](https://github.com/Adhityadakarapu)
+
+---
+
+⭐ If you found this portfolio interesting, a star on the repo is appreciated!
