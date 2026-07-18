@@ -5,470 +5,306 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dakarapu Adhitya — DevOps Engineer</title>
 <meta name="description" content="Portfolio of Dakarapu Adhitya, DevOps Engineer specializing in CI/CD, cloud infrastructure, and automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
   :root {
-    --bg: #0D1117;
-    --panel: #161B22;
-    --panel-raised: #1C2230;
-    --border: #30363D;
-    --border-hover: #3FB950;
-    --green: #3FB950;
-    --green-dim: #2EA043;
-    --blue: #58A6FF;
-    --text: #E6EDF3;
-    --text-muted: #8B949E;
-    --text-faint: #5B636D;
-    --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
-    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --radius: 6px;
-    --container: 1040px;
+    --bg: #0B141F;
+    --bg-2: #0E1926;
+    --panel: #101E2C;
+    --panel-raised: #142235;
+    --line: #1F3245;
+    --line-soft: #16273A;
+    --copper: #E0955B;
+    --copper-dim: #B97643;
+    --teal: #4FD1C5;
+    --text: #EAEFF3;
+    --text-muted: #93A7B8;
+    --text-faint: #566B7C;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --radius: 3px;
+    --container: 1080px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: var(--sans);
-    line-height: 1.6;
+    font-family: var(--body);
+    line-height: 1.65;
     font-size: 16px;
     background-image:
-      radial-gradient(circle at 15% 0%, rgba(63,185,80,0.06), transparent 40%),
-      radial-gradient(circle at 85% 20%, rgba(88,166,255,0.05), transparent 40%);
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: center top;
   }
 
   a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--container); margin: 0 auto; padding: 0 28px; }
 
-  .wrap {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 24px;
+  /* ---------- Registration corner marks (signature motif) ---------- */
+  .reg-corner {
+    position: fixed;
+    width: 22px; height: 22px;
+    border-color: var(--copper);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 5;
   }
-
-  /* ---------- Pipeline bar (signature element) ---------- */
-  .pipeline-bar {
-    width: 100%;
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
-    padding: 10px 0;
-    overflow-x: auto;
-  }
-  .pipeline-track {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 24px;
-    display: flex;
-    align-items: center;
-    gap: 0;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-faint);
-    white-space: nowrap;
-  }
-  .pipeline-step {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    opacity: 0.35;
-    animation: stepLight 6s ease-in-out infinite;
-  }
-  .pipeline-step .dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--text-faint);
-    flex-shrink: 0;
-  }
-  .pipeline-step:nth-child(1) { animation-delay: 0s; }
-  .pipeline-step:nth-child(3) { animation-delay: 1.2s; }
-  .pipeline-step:nth-child(5) { animation-delay: 2.4s; }
-  .pipeline-step:nth-child(7) { animation-delay: 3.6s; }
-  .pipeline-connector {
-    width: 28px; height: 1px;
-    background: var(--border);
-    flex-shrink: 0;
-  }
-  @keyframes stepLight {
-    0%   { opacity: 0.35; color: var(--text-faint); }
-    8%   { opacity: 1; color: var(--green); }
-    18%  { opacity: 1; color: var(--green); }
-    28%  { opacity: 0.55; color: var(--text-muted); }
-    100% { opacity: 0.55; color: var(--text-muted); }
-  }
-  .pipeline-step:nth-child(1) .dot,
-  .pipeline-step:nth-child(3) .dot,
-  .pipeline-step:nth-child(5) .dot,
-  .pipeline-step:nth-child(7) .dot {
-    animation: dotLight 6s ease-in-out infinite;
-  }
-  .pipeline-step:nth-child(3) .dot { animation-delay: 1.2s; }
-  .pipeline-step:nth-child(5) .dot { animation-delay: 2.4s; }
-  .pipeline-step:nth-child(7) .dot { animation-delay: 3.6s; }
-  @keyframes dotLight {
-    0% { background: var(--text-faint); box-shadow: none; }
-    8% { background: var(--green); box-shadow: 0 0 8px var(--green); }
-    18% { background: var(--green); box-shadow: 0 0 8px var(--green); }
-    28% { background: var(--green-dim); box-shadow: none; }
-    100% { background: var(--green-dim); box-shadow: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .pipeline-step, .pipeline-step .dot { animation: none !important; opacity: 1; }
-  }
+  .reg-corner.tl { top: 14px; left: 14px; border-top: 1px solid; border-left: 1px solid; }
+  .reg-corner.tr { top: 14px; right: 14px; border-top: 1px solid; border-right: 1px solid; }
+  .reg-corner.bl { bottom: 14px; left: 14px; border-bottom: 1px solid; border-left: 1px solid; }
+  .reg-corner.br { bottom: 14px; right: 14px; border-bottom: 1px solid; border-right: 1px solid; }
+  @media (max-width: 720px) { .reg-corner { display: none; } }
 
   /* ---------- Nav ---------- */
   nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(13,17,23,0.92);
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11,20,31,0.92);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
   }
   .nav-inner {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 14px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    max-width: var(--container); margin: 0 auto; padding: 16px 28px;
+    display: flex; justify-content: space-between; align-items: center;
   }
   .nav-logo {
-    font-family: var(--mono);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: 0.02em;
+    font-family: var(--display); font-size: 15px; font-weight: 700;
+    letter-spacing: 0.01em; color: var(--text);
   }
-  .nav-logo span { color: var(--green); }
-  .nav-links {
-    display: flex;
-    gap: 28px;
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-  .nav-links a:hover { color: var(--green); }
+  .nav-logo .dot { color: var(--copper); }
+  .nav-links { display: flex; gap: 26px; font-family: var(--mono); font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .nav-links a { position: relative; padding-bottom: 2px; }
+  .nav-links a:hover { color: var(--copper); }
+  @media (max-width: 640px) { .nav-links { display: none; } }
 
   /* ---------- Hero ---------- */
-  .hero {
-    padding: 72px 0 56px;
-    border-bottom: 1px solid var(--border);
+  .hero { padding: 84px 0 60px; border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 0.12em;
+    border: 1px solid rgba(79,209,197,0.35); background: rgba(79,209,197,0.06);
+    padding: 5px 12px; border-radius: 20px; margin-bottom: 24px;
   }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 200px;
-    gap: 48px;
-    align-items: start;
-  }
-  .status-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--green);
-    margin-bottom: 18px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .status-row .pulse {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 0 0 rgba(63,185,80,0.6);
-    animation: pulse 2s infinite;
+  .eyebrow .pulse {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--teal);
+    box-shadow: 0 0 0 0 rgba(79,209,197,0.6); animation: pulse 2s infinite;
   }
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(63,185,80,0.5); }
-    70% { box-shadow: 0 0 0 8px rgba(63,185,80,0); }
-    100% { box-shadow: 0 0 0 0 rgba(63,185,80,0); }
+    0% { box-shadow: 0 0 0 0 rgba(79,209,197,0.5); }
+    70% { box-shadow: 0 0 0 7px rgba(79,209,197,0); }
+    100% { box-shadow: 0 0 0 0 rgba(79,209,197,0); }
   }
+  .hero-grid { display: grid; grid-template-columns: 1fr 230px; gap: 56px; align-items: start; }
   h1 {
-    font-size: clamp(32px, 5vw, 48px);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
+    font-family: var(--display); font-size: clamp(34px, 5vw, 50px); font-weight: 700;
+    line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 10px;
   }
   .role-line {
-    font-family: var(--mono);
-    font-size: 17px;
-    color: var(--blue);
-    margin-bottom: 20px;
+    font-family: var(--mono); font-size: 16px; color: var(--copper); margin-bottom: 22px;
+    letter-spacing: 0.02em;
   }
-  .hero-desc {
-    color: var(--text-muted);
-    font-size: 16px;
-    max-width: 540px;
-    margin-bottom: 28px;
-  }
+  .hero-desc { color: var(--text-muted); font-size: 16px; max-width: 560px; margin-bottom: 30px; }
   .meta-table {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--text-muted);
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 6px 16px;
-    margin-bottom: 28px;
+    font-family: var(--mono); font-size: 13px; color: var(--text-muted);
+    display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin-bottom: 30px;
   }
   .meta-table .k { color: var(--text-faint); }
   .meta-table .v { color: var(--text); }
-  .meta-table .v a:hover { color: var(--green); }
+  .meta-table .v a:hover { color: var(--copper); }
 
   .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn {
-    font-family: var(--mono);
-    font-size: 13px;
-    padding: 10px 18px;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    transition: all 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    font-family: var(--mono); font-size: 13px; padding: 11px 20px; border-radius: var(--radius);
+    border: 1px solid var(--line); transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 8px;
   }
-  .btn-primary {
-    background: var(--green);
-    color: #0D1117;
-    border-color: var(--green);
-    font-weight: 600;
-  }
-  .btn-primary:hover { background: var(--green-dim); }
-  .btn-secondary {
-    color: var(--text);
-    background: var(--panel);
-  }
-  .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+  .btn-primary { background: var(--copper); color: #0B141F; border-color: var(--copper); font-weight: 600; }
+  .btn-primary:hover { background: var(--copper-dim); }
+  .btn-secondary { color: var(--text); background: var(--panel); }
+  .btn-secondary:hover { border-color: var(--copper); color: var(--copper); }
 
   .avatar-frame {
-    width: 200px;
-    height: 200px;
-    border-radius: var(--radius);
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    position: relative;
+    width: 230px; height: 230px; position: relative; padding: 10px;
   }
-  .avatar-frame img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
+  .avatar-frame::before, .avatar-frame::after {
+    content: ''; position: absolute; width: 16px; height: 16px; border-color: var(--copper);
   }
+  .avatar-frame::before { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
+  .avatar-frame::after { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
+  .avatar-inner {
+    width: 100%; height: 100%; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--line); background: var(--panel); position: relative;
+  }
+  .avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(12%) contrast(1.04); }
   .avatar-tag {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    background: rgba(13,17,23,0.85);
-    border-top: 1px solid var(--border);
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--green);
-    text-align: center;
-    padding: 4px 0;
-    letter-spacing: 0.04em;
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(11,20,31,0.88); border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 10px; color: var(--teal); text-align: center;
+    padding: 5px 0; letter-spacing: 0.06em;
+  }
+  @media (max-width: 720px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .avatar-frame { width: 160px; height: 160px; }
   }
 
   /* ---------- Sections generic ---------- */
-  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 32px;
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+  .sheet-tag {
+    font-family: var(--mono); font-size: 11px; color: var(--copper);
+    text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap;
   }
-  .section-tag {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-faint);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-  h2 {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  .section-rule {
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
+  h2 { font-family: var(--display); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; }
+  .section-rule { flex: 1; height: 1px; background: var(--line); }
 
   /* ---------- Skills ---------- */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-  }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
   .skill-panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
+    background: var(--panel); border: 1px solid var(--line); border-left: 2px solid var(--copper-dim);
+    border-radius: var(--radius); padding: 18px 20px;
   }
   .skill-panel-title {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-faint);
-    margin-bottom: 12px;
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--text-faint); margin-bottom: 12px;
   }
   .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
   .tag {
-    font-family: var(--mono);
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    background: var(--panel-raised);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
+    font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 3px;
+    background: var(--panel-raised); border: 1px solid var(--line); color: var(--text-muted);
   }
 
-  /* ---------- Projects ---------- */
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 18px;
+  /* ---------- Featured project (SyncBeat) ---------- */
+  .featured-label {
+    font-family: var(--mono); font-size: 11px; color: var(--teal); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
   }
+  .featured-label::before { content: '★'; color: var(--copper); }
+  .featured-card {
+    background: linear-gradient(180deg, var(--panel-raised), var(--panel));
+    border: 1px solid var(--copper-dim); border-radius: 4px; padding: 32px;
+    margin-bottom: 40px; position: relative; overflow: hidden;
+  }
+  .featured-card::before {
+    content: ''; position: absolute; top: -40%; right: -10%; width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(224,149,91,0.14), transparent 70%);
+    pointer-events: none;
+  }
+  .featured-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    margin-bottom: 14px; flex-wrap: wrap; position: relative;
+  }
+  .featured-title { font-family: var(--display); font-size: 28px; font-weight: 700; }
+  .featured-title .accent { color: var(--copper); }
+  .live-pill {
+    font-family: var(--mono); font-size: 11px; padding: 5px 12px; border-radius: 20px;
+    background: rgba(79,209,197,0.1); color: var(--teal); border: 1px solid rgba(79,209,197,0.35);
+    white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .live-pill .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(79,209,197,0.6); animation: pulse 2s infinite; }
+  .featured-desc { color: var(--text-muted); font-size: 15px; max-width: 640px; margin-bottom: 28px; position: relative; }
+  .featured-links { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 30px; position: relative; }
+
+  /* deployment map */
+  .deploy-map { position: relative; }
+  .deploy-map-label {
+    font-family: var(--mono); font-size: 11px; color: var(--text-faint); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 18px;
+  }
+  .deploy-source {
+    font-family: var(--mono); font-size: 13px; color: var(--bg); background: var(--copper);
+    display: inline-block; padding: 6px 16px; border-radius: 3px; font-weight: 600;
+    margin-bottom: 0; position: relative; z-index: 2;
+  }
+  .deploy-bus-wrap { padding-left: calc(12.5% - 1px); padding-right: calc(12.5% - 1px); }
+  .deploy-bus { height: 22px; border-left: 1px dashed var(--line); border-right: 1px dashed var(--line); border-top: 1px dashed var(--line); }
+  .deploy-nodes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .deploy-node {
+    position: relative; padding-top: 18px; text-align: center;
+  }
+  .deploy-node::before {
+    content: ''; position: absolute; top: -18px; left: 50%; width: 1px; height: 18px;
+    background: var(--line); border-left: 1px dashed var(--line);
+  }
+  .deploy-node-box {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 10px; transition: border-color 0.15s ease;
+  }
+  .deploy-node:hover .deploy-node-box { border-color: var(--copper); }
+  .deploy-node-icon { font-size: 20px; margin-bottom: 8px; }
+  .deploy-node-name { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .deploy-node-sub { font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); }
+  @media (max-width: 640px) {
+    .deploy-nodes { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
+    .deploy-bus-wrap { padding-left: 20%; padding-right: 20%; }
+  }
+
+  /* ---------- Secondary projects ---------- */
+  .subsection-label {
+    font-family: var(--mono); font-size: 11px; color: var(--text-faint); text-transform: uppercase;
+    letter-spacing: 0.08em; margin: 8px 0 18px;
+  }
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
   .project-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.15s ease;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+    display: flex; flex-direction: column; transition: border-color 0.15s ease;
   }
-  .project-card:hover { border-color: var(--border-hover); }
-  .project-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 10px;
-    gap: 10px;
-  }
-  .project-title { font-size: 16px; font-weight: 600; }
+  .project-card:hover { border-color: var(--copper-dim); }
+  .project-card-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 10px; }
+  .project-title { font-family: var(--display); font-size: 16px; font-weight: 600; }
   .status-pill {
-    font-family: var(--mono);
-    font-size: 10px;
-    padding: 3px 8px;
-    border-radius: 10px;
-    background: rgba(63,185,80,0.12);
-    color: var(--green);
-    border: 1px solid rgba(63,185,80,0.3);
-    white-space: nowrap;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 10px;
+    background: rgba(224,149,91,0.1); color: var(--copper); border: 1px solid rgba(224,149,91,0.3);
+    white-space: nowrap; text-transform: uppercase; letter-spacing: 0.04em;
   }
-  .project-desc {
-    color: var(--text-muted);
-    font-size: 14px;
-    margin-bottom: 16px;
-    flex: 1;
-  }
+  .project-desc { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; flex: 1; }
   .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
   .project-tags .tag { font-size: 11px; padding: 3px 8px; }
-  .project-links {
-    display: flex;
-    gap: 16px;
-    font-family: var(--mono);
-    font-size: 12px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
-  .project-links a { color: var(--blue); }
-  .project-links a:hover { color: var(--green); }
-  .project-links .disabled { color: var(--text-faint); cursor: default; }
+  .project-links { display: flex; gap: 16px; font-family: var(--mono); font-size: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .project-links a { color: var(--teal); }
+  .project-links a:hover { color: var(--copper); }
 
-  /* ---------- Add-more placeholder card ---------- */
-  .add-more-card {
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    padding: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-faint);
-    font-family: var(--mono);
-    font-size: 13px;
-    min-height: 120px;
-    text-align: center;
+  .gh-note {
+    margin-top: 22px; font-family: var(--mono); font-size: 12.5px; color: var(--text-faint);
+    border-top: 1px dashed var(--line); padding-top: 18px;
   }
+  .gh-note a { color: var(--text-muted); border-bottom: 1px dotted var(--text-faint); }
+  .gh-note a:hover { color: var(--copper); border-color: var(--copper); }
 
   /* ---------- Certifications ---------- */
   .cert-list { display: flex; flex-direction: column; gap: 10px; }
   .cert-row {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 18px; display: flex; align-items: center; gap: 14px;
   }
   .cert-badge {
-    width: 30px; height: 30px;
-    border-radius: 50%;
-    background: rgba(63,185,80,0.12);
-    border: 1px solid rgba(63,185,80,0.3);
-    color: var(--green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--mono);
-    font-size: 14px;
-    flex-shrink: 0;
+    width: 30px; height: 30px; border-radius: 50%; background: rgba(224,149,91,0.1);
+    border: 1px solid rgba(224,149,91,0.3); color: var(--copper);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 14px; flex-shrink: 0;
   }
   .cert-name { font-size: 14px; font-weight: 500; flex: 1; }
-  .cert-meta {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-faint);
-    white-space: nowrap;
-  }
+  .cert-meta { font-family: var(--mono); font-size: 12px; color: var(--text-faint); white-space: nowrap; }
 
   /* ---------- Experience timeline ---------- */
   .timeline { display: flex; flex-direction: column; }
-  .commit-row {
-    display: grid;
-    grid-template-columns: 110px 24px 1fr;
-    gap: 0;
-  }
-  .commit-date {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-faint);
-    padding-top: 4px;
-  }
-  .commit-line {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .commit-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: var(--green);
-    border: 2px solid var(--bg);
-    box-shadow: 0 0 0 1px var(--border);
-    margin-top: 4px;
-    flex-shrink: 0;
-  }
-  .commit-stem {
-    width: 1px;
-    flex: 1;
-    background: var(--border);
-    margin-top: 4px;
-  }
+  .commit-row { display: grid; grid-template-columns: 116px 24px 1fr; gap: 0; }
+  .commit-date { font-family: var(--mono); font-size: 12px; color: var(--text-faint); padding-top: 4px; }
+  .commit-line { display: flex; flex-direction: column; align-items: center; }
+  .commit-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--copper); border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--line); margin-top: 4px; flex-shrink: 0; }
+  .commit-stem { width: 1px; flex: 1; background: var(--line); margin-top: 4px; }
   .commit-row:last-child .commit-stem { display: none; }
-  .commit-body { padding-bottom: 28px; }
-  .commit-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-  .commit-sub { font-family: var(--mono); font-size: 12px; color: var(--blue); margin-bottom: 8px; }
+  .commit-body { padding-bottom: 30px; }
+  .commit-title { font-family: var(--display); font-size: 15.5px; font-weight: 600; margin-bottom: 4px; }
+  .commit-sub { font-family: var(--mono); font-size: 12px; color: var(--teal); margin-bottom: 8px; }
   .commit-desc { color: var(--text-muted); font-size: 14px; }
   .commit-desc ul { margin-top: 6px; padding-left: 18px; }
   .commit-desc li { margin-bottom: 4px; }
@@ -476,97 +312,47 @@
   /* ---------- Education ---------- */
   .edu-grid { display: flex; flex-direction: column; gap: 14px; }
   .edu-row {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 18px; display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; gap: 8px;
   }
   .edu-school { font-weight: 600; font-size: 14px; }
   .edu-degree { color: var(--text-muted); font-size: 13px; }
-  .edu-score {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--green);
-  }
+  .edu-score { font-family: var(--mono); font-size: 12px; color: var(--copper); }
 
   /* ---------- Contact / footer ---------- */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-  }
-  .contact-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    transition: border-color 0.15s ease;
-  }
-  .contact-card:hover { border-color: var(--green); }
-  .contact-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-faint);
-    margin-bottom: 6px;
-  }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .contact-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; transition: border-color 0.15s ease; }
+  .contact-card:hover { border-color: var(--copper); }
+  .contact-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-faint); margin-bottom: 6px; }
   .contact-value { font-size: 14px; color: var(--text); word-break: break-word; }
 
-  footer {
-    padding: 28px 0 48px;
-    text-align: center;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-faint);
-  }
-  footer .deployed { color: var(--green); }
+  footer { padding: 30px 0 52px; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--text-faint); }
+  footer .deployed { color: var(--teal); }
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 720px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .avatar-frame { width: 140px; height: 140px; }
-    .nav-links { gap: 16px; font-size: 12px; }
-    .commit-row { grid-template-columns: 80px 20px 1fr; }
-    .commit-date { font-size: 11px; }
-  }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 
-  /* ---------- Focus states for accessibility ---------- */
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--green);
-    outline-offset: 2px;
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none !important; }
   }
 </style>
 </head>
 <body>
 
-  <!-- Signature pipeline element -->
-  <div class="pipeline-bar">
-    <div class="pipeline-track">
-      <div class="pipeline-step"><span class="dot"></span>BUILD</div>
-      <div class="pipeline-connector"></div>
-      <div class="pipeline-step"><span class="dot"></span>TEST</div>
-      <div class="pipeline-connector"></div>
-      <div class="pipeline-step"><span class="dot"></span>DEPLOY</div>
-      <div class="pipeline-connector"></div>
-      <div class="pipeline-step"><span class="dot"></span>LIVE</div>
-    </div>
-  </div>
+  <div class="reg-corner tl"></div>
+  <div class="reg-corner tr"></div>
+  <div class="reg-corner bl"></div>
+  <div class="reg-corner br"></div>
 
   <nav>
     <div class="nav-inner">
-      <div class="nav-logo">adhitya<span>.dev</span></div>
+      <div class="nav-logo">adhitya<span class="dot">·</span>infra</div>
       <div class="nav-links">
-        <a href="#skills">skills</a>
-        <a href="#projects">projects</a>
-        <a href="#certifications">certs</a>
-        <a href="#experience">experience</a>
-        <a href="#contact">contact</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certs</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
       </div>
     </div>
   </nav>
@@ -574,27 +360,30 @@
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="status-row"><span class="pulse"></span>AVAILABLE FOR HIRE</div>
+        <div class="eyebrow"><span class="pulse"></span>AVAILABLE FOR HIRE</div>
         <h1>Dakarapu Adhitya</h1>
-        <div class="role-line">DevOps Engineer</div>
+        <div class="role-line">// DevOps Engineer — Cloud &amp; Automation</div>
         <p class="hero-desc">
-          Computer Science graduate building automated, scalable infrastructure with Azure, Docker, Kubernetes, Jenkins and Terraform. Currently shipping CI/CD pipelines and IaC at Cognizant after a DevOps internship that turned into a full-time offer.
+          Computer Science graduate with a solid grounding in data structures, OOP, DBMS and operating systems — now building automated, scalable infrastructure with Azure, Docker, Kubernetes, Jenkins and Terraform. Currently shipping CI/CD pipelines and IaC at Cognizant after a DevOps internship that turned into a full-time offer.
         </p>
         <div class="meta-table">
           <span class="k">location</span><span class="v">Andhra Pradesh, India</span>
           <span class="k">email</span><span class="v"><a href="mailto:adhityad0166.sse@gmail.com">adhityad0166.sse@gmail.com</a></span>
           <span class="k">phone</span><span class="v">+91 85208 47708</span>
-          <span class="k">status</span><span class="v">B.Tech CSE, 2022 – 2026 · CGPA 9.0/10</span>
+          <span class="k">linkedin</span><span class="v"><a href="https://www.linkedin.com/in/dakarapu-aditya-ab16a129b" target="_blank" rel="noopener">dakarapu-aditya</a></span>
+          <span class="k">status</span><span class="v">B.Tech CSE, 2022 – 2026 · CGPA 8.26/10</span>
         </div>
         <div class="btn-row">
-          <a href="assets/Dakarapu_Adhitya_Resume.pdf" class="btn btn-primary" id="resume-link" download>↓ Download Resume</a>
+          <a href="assets/Dakarapu_Adhitya_Resume.pdf" class="btn btn-primary" download>↓ Download Resume</a>
           <a href="https://github.com/Adhityadakarapu" class="btn btn-secondary" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="#contact" class="btn btn-secondary">Contact</a>
+          <a href="https://www.linkedin.com/in/dakarapu-aditya-ab16a129b" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
       </div>
       <div class="avatar-frame">
-        <img src="assets/profile.jpeg" alt="Dakarapu Adhitya">
-        <div class="avatar-tag">● VERIFIED</div>
+        <div class="avatar-inner">
+          <img src="assets/profile.png" alt="Dakarapu Adhitya">
+          <div class="avatar-tag">● VERIFIED</div>
+        </div>
       </div>
     </div>
   </header>
@@ -602,7 +391,7 @@
   <section id="skills">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-tag">01</span>
+        <span class="sheet-tag">SHEET 01 / 06</span>
         <h2>Skills Inventory</h2>
         <div class="section-rule"></div>
       </div>
@@ -688,6 +477,16 @@
             <span class="tag">Subnetting</span>
           </div>
         </div>
+        <div class="skill-panel">
+          <div class="skill-panel-title">Core CS Fundamentals</div>
+          <div class="tag-list">
+            <span class="tag">Data Structures</span>
+            <span class="tag">Algorithms</span>
+            <span class="tag">OOP</span>
+            <span class="tag">DBMS</span>
+            <span class="tag">Operating Systems</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -695,28 +494,66 @@
   <section id="projects">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-tag">02</span>
+        <span class="sheet-tag">SHEET 02 / 06</span>
         <h2>Projects</h2>
         <div class="section-rule"></div>
       </div>
-      <div class="project-grid">
 
-        <div class="project-card">
-          <div class="project-card-head">
-            <span class="project-title">Synchronized Music Streaming Platform</span>
-            <span class="status-pill">● deployed</span>
+      <div class="featured-label">Flagship Build</div>
+      <div class="featured-card">
+        <div class="featured-head">
+          <div class="featured-title">Sync<span class="accent">Beat</span></div>
+          <span class="live-pill"><span class="pulse"></span>LIVE — syncbeatas.dev</span>
+        </div>
+        <p class="featured-desc">
+          A real-time, multi-user synchronized music streaming platform — everyone hears the same beat, the same millisecond, wherever they are. Built as a full deployment exercise: one app, shipped four different ways, from a single container to a self-healing cluster.
+        </p>
+        <div class="featured-links">
+          <a href="https://syncbeatas.dev" class="btn btn-primary" target="_blank" rel="noopener">Visit Live Site ↗</a>
+          <a href="https://github.com/Adhityadakarapu/rhythm" class="btn btn-secondary" target="_blank" rel="noopener">View Repo ↗</a>
+        </div>
+
+        <div class="deploy-map">
+          <div class="deploy-map-label">Deployment Topology</div>
+          <div style="display:flex; justify-content:center; margin-bottom: 0;">
+            <div class="deploy-source">SyncBeat Core</div>
           </div>
-          <p class="project-desc">Real-time music streaming platform enabling synchronized listening experiences for multiple users. Containerized and deployed using Docker and cloud infrastructure.</p>
-          <div class="project-tags">
-            <span class="tag">Docker</span>
-            <span class="tag">Cloud</span>
-            <span class="tag">Git</span>
-          </div>
-          <div class="project-links">
-            <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
-            <a href="#" target="_blank" rel="noopener">Repo ↗</a>
+          <div class="deploy-bus-wrap"><div class="deploy-bus"></div></div>
+          <div class="deploy-nodes">
+            <div class="deploy-node">
+              <div class="deploy-node-box">
+                <div class="deploy-node-icon">🌐</div>
+                <div class="deploy-node-name">Web App</div>
+                <div class="deploy-node-sub">browser client</div>
+              </div>
+            </div>
+            <div class="deploy-node">
+              <div class="deploy-node-box">
+                <div class="deploy-node-icon">🔁</div>
+                <div class="deploy-node-name">CI/CD</div>
+                <div class="deploy-node-sub">Jenkins pipeline</div>
+              </div>
+            </div>
+            <div class="deploy-node">
+              <div class="deploy-node-box">
+                <div class="deploy-node-icon">🖥️</div>
+                <div class="deploy-node-name">VM</div>
+                <div class="deploy-node-sub">Linux instance</div>
+              </div>
+            </div>
+            <div class="deploy-node">
+              <div class="deploy-node-box">
+                <div class="deploy-node-icon">☸️</div>
+                <div class="deploy-node-name">Kubernetes</div>
+                <div class="deploy-node-sub">orchestrated pods</div>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+
+      <div class="subsection-label">More Builds</div>
+      <div class="project-grid">
 
         <div class="project-card">
           <div class="project-card-head">
@@ -788,10 +625,14 @@
           </div>
         </div>
 
-        <div class="add-more-card">
+        <div class="add-more-card" style="border: 1px dashed var(--line); border-radius: var(--radius); padding: 22px; display:flex; align-items:center; justify-content:center; color: var(--text-faint); font-family: var(--mono); font-size: 13px; min-height: 120px; text-align:center;">
           + Add your next project here<br>(copy a .project-card block in index.html)
         </div>
 
+      </div>
+
+      <div class="gh-note">
+        Also active on GitHub via <a href="https://github.com/Adhityadakarapu/devops-notes" target="_blank" rel="noopener">devops-notes</a> and <a href="https://github.com/Adhityadakarapu/cts-uc-3" target="_blank" rel="noopener">cts-uc-3</a> — see the <a href="https://github.com/Adhityadakarapu" target="_blank" rel="noopener">full profile ↗</a>
       </div>
     </div>
   </section>
@@ -799,7 +640,7 @@
   <section id="certifications">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-tag">03</span>
+        <span class="sheet-tag">SHEET 03 / 06</span>
         <h2>Certifications</h2>
         <div class="section-rule"></div>
       </div>
@@ -830,7 +671,7 @@
           <div class="cert-meta">Accenture · Aug 2024</div>
         </div>
         <div class="cert-row" style="border-style: dashed; color: var(--text-faint);">
-          <div class="cert-badge" style="background:transparent; border-color: var(--border); color: var(--text-faint);">+</div>
+          <div class="cert-badge" style="background:transparent; border-color: var(--line); color: var(--text-faint);">+</div>
           <div class="cert-name" style="color: var(--text-faint);">Add your next certification here</div>
         </div>
       </div>
@@ -840,7 +681,7 @@
   <section id="experience">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-tag">04</span>
+        <span class="sheet-tag">SHEET 04 / 06</span>
         <h2>Experience Log</h2>
         <div class="section-rule"></div>
       </div>
@@ -875,17 +716,17 @@
           <div class="commit-body">
             <div class="commit-title">B.Tech, Computer Science & Engineering</div>
             <div class="commit-sub">Saveetha School of Engineering, Chennai</div>
-            <div class="commit-desc">CGPA: 9.0 / 10</div>
+            <div class="commit-desc">CGPA: 8.26 / 10</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="education" style="border-bottom: 1px solid var(--border);">
+  <section id="education" style="border-bottom: 1px solid var(--line);">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-tag">05</span>
+        <span class="sheet-tag">SHEET 05 / 06</span>
         <h2>Education</h2>
         <div class="section-rule"></div>
       </div>
@@ -895,7 +736,7 @@
             <div class="edu-school">Saveetha School of Engineering, Chennai</div>
             <div class="edu-degree">B.E. — Computer Science and Engineering · 2022 – 2026</div>
           </div>
-          <div class="edu-score">CGPA 9.0/10</div>
+          <div class="edu-score">CGPA 8.26/10</div>
         </div>
         <div class="edu-row">
           <div>
@@ -918,7 +759,7 @@
   <section id="contact">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-tag">06</span>
+        <span class="sheet-tag">SHEET 06 / 06</span>
         <h2>Contact</h2>
         <div class="section-rule"></div>
       </div>
@@ -935,9 +776,9 @@
           <div class="contact-label">GitHub</div>
           <div class="contact-value">@Adhityadakarapu</div>
         </a>
-        <a class="contact-card" href="#" target="_blank" rel="noopener">
+        <a class="contact-card" href="https://www.linkedin.com/in/dakarapu-aditya-ab16a129b" target="_blank" rel="noopener">
           <div class="contact-label">LinkedIn</div>
-          <div class="contact-value">Add your profile URL</div>
+          <div class="contact-value">dakarapu-aditya</div>
         </a>
       </div>
     </div>
